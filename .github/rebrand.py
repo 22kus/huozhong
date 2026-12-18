@@ -103,10 +103,11 @@ def main():
     patch(mc, r"(?m)^executable_name: .*$", f"executable_name: {BRAND['name']}.exe")
 
     rc = "windows/runner/Runner.rc"
-    patch(rc, r'VALUE "CompanyName", "[^"]*" "\\0"', 'VALUE "CompanyName", "Huozhong" "\\0"')
-    patch(rc, r'VALUE "InternalName", "[^"]*" "\\0"', 'VALUE "InternalName", "huozhong" "\\0"')
-    patch(rc, r'VALUE "ProductName", "[^"]*" "\\0"', 'VALUE "ProductName", "Huozhong" "\\0"')
-    patch(rc, r'VALUE "LegalCopyright", "[^"]*" "\\0"', 'VALUE "LegalCopyright", "Copyright (C) 2026 Huozhong. All rights reserved." "\\0"')
+    nul = chr(92) + "0"
+    patch(rc, r'VALUE "CompanyName", "[^"]*" "' + chr(92) * 2 + r'0"', lambda m: f'VALUE "CompanyName", "Huozhong" "{nul}"')
+    patch(rc, r'VALUE "InternalName", "[^"]*" "' + chr(92) * 2 + r'0"', lambda m: f'VALUE "InternalName", "huozhong" "{nul}"')
+    patch(rc, r'VALUE "ProductName", "[^"]*" "' + chr(92) * 2 + r'0"', lambda m: f'VALUE "ProductName", "Huozhong" "{nul}"')
+    patch(rc, r'VALUE "LegalCopyright", "[^"]*" "' + chr(92) * 2 + r'0"', lambda m: f'VALUE "LegalCopyright", "Copyright (C) 2026 Huozhong. All rights reserved." "{nul}"')
 
     about = ROOT / "lib/views/about.dart"
     if about.exists():
