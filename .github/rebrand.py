@@ -139,7 +139,11 @@ def main():
     const = (ROOT / "lib/common/constant.dart").read_text(encoding="utf-8")
     assert f"const appName = '{BRAND['name']}';" in const
     assert f"const repository = '{BRAND['repo']}';" in const
-    left = [p for p in (ROOT / "lib", ROOT / "windows", ROOT / "services").rglob("*") if p.is_file() and p.suffix in (".dart", ".yaml", ".rc", ".cpp", ".rs", ".txt") and b"FlClash" in p.read_bytes()]
+    left = []
+    for base in ("lib", "windows", "services"):
+        for p in (ROOT / base).rglob("*"):
+            if p.is_file() and p.suffix in (".dart", ".yaml", ".rc", ".cpp", ".rs", ".txt") and b"FlClash" in p.read_bytes():
+                left.append(p)
     if left:
         print("still contains FlClash:", [str(x.relative_to(ROOT)) for x in left[:10]])
         raise SystemExit(1)
